@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>진주 晉州 — 남강이 품은 문화와 유적</title>
+<meta name="description" content="진주성, 촉석루, 국립진주박물관, 남강유등축제, 진주검무, 진주냉면까지 — 남강을 따라 흐르는 진주의 문화와 유적지를 소개합니다.">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .hero{
+    position:relative;
+    min-height:92vh;
+    display:flex;
+    align-items:flex-end;
+    overflow:hidden;
+    background:radial-gradient(ellipse 90% 60% at 50% 0%, #24324f 0%, var(--river-navy) 45%, var(--river-navy-deep) 100%);
+    color:var(--paper);
+  }
+  .hero-stars{position:absolute; inset:0;}
+  .hero-content{
+    position:relative;
+    z-index:3;
+    width:100%;
+    padding-bottom:64px;
+  }
+  .hero-content .eyebrow{color:var(--lantern-soft); margin-bottom:18px;}
+  .hero-content .eyebrow::before{background:var(--lantern-soft);}
+  .hero-title{
+    font-size:clamp(3rem, 8vw, 6.4rem);
+    line-height:1.05;
+    margin:0;
+  }
+  .hero-title small{
+    display:block;
+    font-family:'Noto Serif KR', serif;
+    font-size:clamp(1rem, 2vw, 1.3rem);
+    color:var(--lantern-soft);
+    letter-spacing:0.3em;
+    margin-bottom:14px;
+    font-weight:400;
+  }
+  .hero-lede{
+    max-width:560px;
+    font-size:1.08rem;
+    color:rgba(244,236,217,0.86);
+    margin:26px 0 36px;
+  }
+  .hero-scene{
+    position:absolute;
+    inset:0;
+    z-index:1;
+  }
+  .fortress-silhouette{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    width:100%;
+    height:auto;
+    z-index:2;
+  }
+  .lantern-float{
+    animation:drift 6s ease-in-out infinite;
+  }
+  .scroll-cue{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    color:rgba(244,236,217,0.55);
+    text-transform:uppercase;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .scroll-cue::after{
+    content:"";
+    width:1px; height:34px;
+    background:linear-gradient(rgba(244,236,217,0.6), transparent);
+  }
+
+  .intro{
+    padding:88px 0 40px;
+  }
+  .intro .wrap{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:820px){ .intro .wrap{grid-template-columns:1fr; gap:28px;} }
+  .intro h2{font-size:clamp(1.8rem,3.4vw,2.5rem);}
+  .river-line{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.78rem;
+    color:var(--stone);
+    letter-spacing:0.05em;
+  }
+
+  .site-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:24px;
+  }
+  @media (max-width:900px){ .site-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .site-grid{grid-template-columns:1fr;} }
+
+  .site-card{
+    position:relative;
+    background:var(--paper);
+    text-decoration:none;
+    color:var(--ink);
+    padding:36px 30px 30px;
+    min-height:300px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    overflow:hidden;
+    transition:background .3s ease;
+  }
+  .site-card:hover{ background:#fff; }
+  .site-card .card-art{
+    position:absolute;
+    top:24px; right:24px;
+    width:56px; height:56px;
+    opacity:0.85;
+  }
+  .site-card .hanja{
+    font-family:'Noto Serif KR', serif;
+    color:var(--stone-light);
+    font-size:0.95rem;
+    letter-spacing:0.12em;
+    margin-bottom:6px;
+  }
+  .site-card h3{
+    font-size:1.55rem;
+    margin:0 0 10px;
+  }
+  .site-card p{
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:0.86rem;
+    color:var(--stone);
+    margin:0 0 18px;
+  }
+  .site-card .go{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--ember);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .site-card .go svg{width:12px;height:12px; transition:transform .25s ease;}
+  .site-card:hover .go svg{transform:translateX(4px);}
+
+  .about-band{
+    background:var(--jade);
+    color:var(--paper);
+    padding:64px 0;
+    margin-top:96px;
+  }
+  .about-band .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+  }
+  @media (max-width:820px){ .about-band .wrap{grid-template-columns:1fr;} }
+  .about-band h2{color:var(--paper);}
+  .about-band .eyebrow{color:rgba(244,236,217,0.75);}
+  .about-band .eyebrow::before{background:rgba(244,236,217,0.75);}
+  .stat-list{list-style:none;margin:0;padding:0;}
+  .stat-list li{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 0;
+    border-bottom:1px solid rgba(244,236,217,0.2);
+    font-family:'Noto Sans KR', sans-serif;
+    font-size:0.92rem;
+  }
+  .stat-list li span:first-child{color:rgba(244,236,217,0.7);}
+  .stat-list li span:last-child{font-family:'Song Myung',serif; font-size:1.1rem;}
+</style>
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">晉州</span>
+      <span class="brand-sub">Jinju Heritage</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="jinjuseong/index.html">진주성</a></li>
+      <li><a href="chokseongnu/index.html">촉석루</a></li>
+      <li><a href="museum/index.html">진주박물관</a></li>
+      <li><a href="lantern-festival/index.html">유등축제</a></li>
+      <li><a href="sword-dance/index.html">진주검무</a></li>
+      <li><a href="naengmyeon/index.html">진주냉면</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-scene">
+    <svg class="hero-stars" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="120" cy="80" r="1.4" fill="#f4ecd9" opacity="0.6"/>
+      <circle cx="340" cy="140" r="1" fill="#f4ecd9" opacity="0.4"/>
+      <circle cx="600" cy="60" r="1.6" fill="#f4ecd9" opacity="0.7"/>
+      <circle cx="820" cy="160" r="1" fill="#f4ecd9" opacity="0.5"/>
+      <circle cx="980" cy="90" r="1.3" fill="#f4ecd9" opacity="0.6"/>
+      <circle cx="1180" cy="130" r="1" fill="#f4ecd9" opacity="0.4"/>
+      <circle cx="1320" cy="70" r="1.5" fill="#f4ecd9" opacity="0.65"/>
+      <circle cx="220" cy="220" r="1" fill="#f4ecd9" opacity="0.35"/>
+      <circle cx="1060" cy="230" r="1" fill="#f4ecd9" opacity="0.3"/>
+      <!-- moon -->
+      <circle cx="1240" cy="150" r="46" fill="#f0e7cf" opacity="0.9"/>
+      <circle cx="1256" cy="136" r="46" fill="#18263f" opacity="1"/>
+    </svg>
+
+    <!-- fortress silhouette + river + lanterns -->
+    <svg class="fortress-silhouette" viewBox="0 0 1440 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- river -->
+      <rect x="0" y="430" width="1440" height="90" fill="#0d1727"/>
+      <rect x="0" y="430" width="1440" height="6" fill="#e8a33d" opacity="0.12"/>
+      <!-- distant hills -->
+      <path d="M0,400 Q200,360 420,395 T900,380 T1440,400 L1440,440 L0,440 Z" fill="#101c31"/>
+      <!-- fortress wall + chokseongnu-like pavilion silhouette -->
+      <path d="M0,440
+        L60,440 L60,410 L90,410 L90,440
+        L180,440 L180,395 L220,395 L220,370 L250,370 L250,395 L290,395 L290,440
+        L520,440 L520,420 L545,420 L545,440
+        L640,440
+        L660,340 L680,300 L700,280 L700,260 L690,260 L690,240 L680,240 L680,220 L700,220 L700,200 L680,200
+        L700,180 L760,180 L780,200 L760,200 L760,220 L780,220 L780,240 L770,240 L770,260 L760,260 L760,280 L780,300 L800,340 L820,440
+        L940,440 L940,415 L965,415 L965,440
+        L1080,440 L1080,400 L1110,400 L1110,370 L1140,370 L1140,400 L1170,400 L1170,440
+        L1440,440 L1440,520 L0,520 Z"
+        fill="#0d1727"/>
+      <!-- pavilion roof detail -->
+      <path d="M660,240 L700,215 L740,240 Z" fill="#101c31"/>
+      <!-- reflections -->
+      <g opacity="0.18">
+        <path d="M660,440 L700,530 L700,550 L680,470 L660,440 Z" fill="#e8a33d"/>
+      </g>
+    </svg>
+
+    <!-- drifting lanterns on river -->
+    <svg class="fortress-silhouette" style="z-index:3" viewBox="0 0 1440 520" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g class="lantern-float" style="animation-delay:0s">
+        <ellipse cx="180" cy="452" rx="12" ry="15" fill="#e8a33d"/>
+        <ellipse cx="180" cy="452" rx="12" ry="15" fill="#f0c274" opacity="0.5"/>
+        <circle cx="180" cy="452" r="22" fill="#e8a33d" opacity="0.18"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:1.2s">
+        <ellipse cx="340" cy="465" rx="10" ry="13" fill="#e8a33d"/>
+        <circle cx="340" cy="465" r="18" fill="#e8a33d" opacity="0.16"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:2.4s">
+        <ellipse cx="520" cy="450" rx="13" ry="16" fill="#e8a33d"/>
+        <circle cx="520" cy="450" r="24" fill="#e8a33d" opacity="0.2"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:0.6s">
+        <ellipse cx="880" cy="460" rx="11" ry="14" fill="#e8a33d"/>
+        <circle cx="880" cy="460" r="20" fill="#e8a33d" opacity="0.17"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:1.8s">
+        <ellipse cx="1050" cy="470" rx="9" ry="12" fill="#e8a33d"/>
+        <circle cx="1050" cy="470" r="17" fill="#e8a33d" opacity="0.15"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:3s">
+        <ellipse cx="1230" cy="455" rx="12" ry="15" fill="#e8a33d"/>
+        <circle cx="1230" cy="455" r="22" fill="#e8a33d" opacity="0.18"/>
+      </g>
+      <g class="lantern-float" style="animation-delay:2s">
+        <ellipse cx="1350" cy="468" rx="10" ry="13" fill="#e8a33d"/>
+        <circle cx="1350" cy="468" r="18" fill="#e8a33d" opacity="0.16"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="wrap hero-content">
+    <p class="eyebrow">경상남도 진주시 · 남강이 흐르는 천년 고도</p>
+    <h1 class="hero-title"><small>물 위에 등불을 띄워 지켜낸 성</small>晉州</h1>
+    <p class="hero-lede">
+      임진왜란의 함성이 남아 있는 진주성과 촉석루, 해마다 남강을 밝히는 유등축제, 그리고 국가무형유산 진주검무까지 —
+      남강을 따라 이어지는 진주의 문화와 유적지를 걸어봅니다.
+    </p>
+    <span class="scroll-cue">아래로 스크롤</span>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">남강 南江</p>
+        <h2>진주는 강을 따라 읽는 도시입니다</h2>
+      </div>
+      <div class="prose">
+        <p>
+          진주의 역사는 삼국시대부터 남강변 벼랑 위에 쌓아 올린 진주성에서 시작합니다.
+          1592년 진주목사 김시민이 3,800여 명으로 왜군 2만을 물리친 진주대첩,
+          이듬해 7만 민관군이 순절한 제2차 진주성 전투 — 그 두 전투 사이에서
+          논개의 의암, 촉석루, 그리고 오늘의 유등축제가 태어났습니다.
+        </p>
+        <p class="river-line">
+          진주성 → 촉석루·의암 → 국립진주박물관 → (10월) 남강유등축제 → 진주검무 → 진주냉면 — 한 걸음씩 남강을 따라가 보세요.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:16px;">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">여섯 가지 이야기</p>
+          <h2>진주의 문화·유적지</h2>
+        </div>
+      </div>
+
+      <div class="site-grid">
+
+        <a class="site-card" href="jinjuseong/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><path d="M6 44V30h6v-6h4v-6l4-4 4 4v6h4v6h6v14z" fill="none" stroke="#bf5230" stroke-width="1.6"/></svg>
+          <p class="hanja">晉州城</p>
+          <h3>진주성</h3>
+          <p>임진왜란 3대 대첩의 현장. 남강변 벼랑 위에 쌓은 진주의 심장부.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+        <a class="site-card" href="chokseongnu/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><path d="M8 40h40M14 40V26h6l8-8 8 8h6v14" fill="none" stroke="#bf5230" stroke-width="1.6"/></svg>
+          <p class="hanja">矗石樓</p>
+          <h3>촉석루와 의암</h3>
+          <p>우리나라 3대 누각, 논개가 왜장을 안고 몸을 던진 의암의 이야기.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+        <a class="site-card" href="museum/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><rect x="10" y="20" width="36" height="24" fill="none" stroke="#bf5230" stroke-width="1.6"/><path d="M10 20l18-10 18 10" fill="none" stroke="#bf5230" stroke-width="1.6"/></svg>
+          <p class="hanja">國立晉州博物館</p>
+          <h3>국립진주박물관</h3>
+          <p>목탑을 형상화한 임진왜란 전문 박물관. 성 안 가장 안쪽에 자리한다.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+        <a class="site-card" href="lantern-festival/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><ellipse cx="28" cy="30" rx="10" ry="12" fill="none" stroke="#bf5230" stroke-width="1.6"/><path d="M18 30h20M22 44h12" stroke="#bf5230" stroke-width="1.6"/></svg>
+          <p class="hanja">南江流燈祝祭</p>
+          <h3>남강유등축제</h3>
+          <p>왜군을 막고 안부를 전하려 띄운 등불에서 유래한 대한민국 대표 축제.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+        <a class="site-card" href="sword-dance/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><path d="M28 10v28M20 44l8-6 8 6" fill="none" stroke="#bf5230" stroke-width="1.6"/><circle cx="28" cy="8" r="3" fill="#bf5230"/></svg>
+          <p class="hanja">晉州劍舞</p>
+          <h3>진주검무</h3>
+          <p>국가무형유산 제12호, 현존 궁중무용 중 가장 오래된 검무.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+        <a class="site-card" href="naengmyeon/index.html">
+          <svg class="card-art" viewBox="0 0 56 56"><ellipse cx="28" cy="34" rx="18" ry="7" fill="none" stroke="#bf5230" stroke-width="1.6"/><path d="M12 34c0 6 4 10 16 10s16-4 16-10" fill="none" stroke="#bf5230" stroke-width="1.6"/></svg>
+          <p class="hanja">晉州冷麵</p>
+          <h3>진주냉면</h3>
+          <p>해물 육수에 소고기 육회를 얹는, 교방 음식에서 비롯된 진주의 맛.</p>
+          <span class="go">자세히 보기 <svg viewBox="0 0 12 12" fill="none"><path d="M2 6h8M6 2l4 4-4 4" stroke="currentColor" stroke-width="1.4"/></svg></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">진주를 숫자로</p>
+        <h2>남강이 기억하는 시간</h2>
+        <p style="color:rgba(244,236,217,0.85); font-family:'Noto Sans KR',sans-serif; font-size:0.92rem; max-width:420px;">
+          천년 고도 진주는 매년 가을, 400년 전 물 위의 등불을 다시 밝힙니다.
+        </p>
+      </div>
+      <ul class="stat-list">
+        <li><span>진주성 축성 시작</span><span>삼국시대 토성</span></li>
+        <li><span>진주대첩 (1차 전투)</span><span>1592년</span></li>
+        <li><span>제2차 진주성 전투</span><span>1593년</span></li>
+        <li><span>촉석루 최초 건립</span><span>1241~1365년 사이</span></li>
+        <li><span>진주검무 국가무형유산 지정</span><span>1967년</span></li>
+        <li><span>남강유등축제</span><span>매년 10월</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>
+      <h3>晉州</h3>
+      <p>남강을 따라 흐르는 진주의 문화와 유적을 소개하는 안내 페이지입니다.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h4>유적</h4>
+        <ul>
+          <li><a href="jinjuseong/index.html">진주성</a></li>
+          <li><a href="chokseongnu/index.html">촉석루</a></li>
+          <li><a href="museum/index.html">국립진주박물관</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>문화</h4>
+        <ul>
+          <li><a href="lantern-festival/index.html">남강유등축제</a></li>
+          <li><a href="sword-dance/index.html">진주검무</a></li>
+          <li><a href="naengmyeon/index.html">진주냉면</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap">
+      진주시 문화유적 안내 페이지 · 정보 제공 목적의 예시 페이지입니다 · 방문 전 진주시청 및 각 시설 공식 채널에서 최신 정보를 확인하세요.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
